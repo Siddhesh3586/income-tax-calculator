@@ -1,0 +1,194 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>TaxWise — Income Tax Calculator | Old vs New regime, seedha hisaab</title>
+<meta name="description" content="TaxWise compares India's old vs new income tax regime for FY 2025-26 — slab-wise breakdown, 87A rebate, deductions, monthly TDS, take-home and the break-even deduction you need. Free, private, in-browser.">
+<meta property="og:title" content="TaxWise — Income Tax Calculator">
+<meta property="og:description" content="Old vs new regime, seedha hisaab. Slab breakdown, rebate, deductions and break-even — FY 2025-26.">
+<meta property="og:type" content="website">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230e5c46'/%3E%3Ctext x='32' y='44' font-size='34' text-anchor='middle' fill='%23f7f2e7' font-family='Georgia,serif' font-weight='bold'%3E%E2%82%B9%3C/text%3E%3C/svg%3E">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="grain" aria-hidden="true"></div>
+<header class="topbar">
+  <a class="brand" href="#" aria-label="TaxWise home"><span class="brand-mark">₹</span><span>Tax<em>Wise</em></span></a>
+  <span class="fy-chip">FY 2025–26 · AY 2026–27</span>
+</header>
+
+<main>
+  <section class="hero reveal">
+    <p class="eyebrow">Income Tax Calculator · India</p>
+    <h1>Old vs new regime,<br><span class="hl">seedha hisaab.</span></h1>
+    <p class="sub">Salary daalo, deductions batao — TaxWise dono regime ka tax, slab-by-slab breakdown, 87A rebate aur monthly TDS nikaal dega. Sab kuch tumhare browser mein, koi data bahar nahi jaata.</p>
+    <div class="hero-stats">
+      <div class="hstat"><b id="statWinner">—</b><span>behtar regime</span></div>
+      <div class="hstat"><b id="statSave">₹0</b><span>saal ki bachat</span></div>
+      <div class="hstat"><b id="statRate">0%</b><span>effective tax rate</span></div>
+    </div>
+  </section>
+
+  <section class="presets reveal" aria-label="Quick presets">
+    <span class="presets-label">Jaldi try karo:</span>
+    <button type="button" class="chip" data-preset="fresher">🌱 Fresher · ₹6L</button>
+    <button type="button" class="chip" data-preset="mid">💼 Mid-level · ₹12L</button>
+    <button type="button" class="chip" data-preset="dev">🚀 Senior dev · ₹24L</button>
+    <button type="button" class="chip" data-preset="high">🏆 High earner · ₹45L</button>
+    <button type="button" class="chip" data-preset="deductions">🧾 Deduction-heavy · ₹18L</button>
+  </section>
+
+  <div class="layout">
+    <section class="panel inputs reveal" aria-label="Your income and deductions">
+      <h2>1 · Tumhari income</h2>
+      <label class="field">
+        <span>Gross salary / income (₹ / saal)</span>
+        <input type="number" id="income" inputmode="numeric" min="0" step="1000" value="1200000">
+      </label>
+      <input type="range" id="incomeRange" min="300000" max="6000000" step="10000" value="1200000" aria-label="Income slider">
+      <div class="range-scale"><span>₹3L</span><span id="incomeWords">₹12 lakh</span><span>₹60L</span></div>
+
+      <label class="field">
+        <span>Other income — interest, rent, freelance (₹)</span>
+        <input type="number" id="otherIncome" inputmode="numeric" min="0" step="1000" value="0">
+      </label>
+
+      <div class="row2">
+        <label class="field">
+          <span>Age group</span>
+          <select id="age">
+            <option value="below60" selected>Below 60</option>
+            <option value="senior">60 – 80 (senior)</option>
+            <option value="super">80+ (super senior)</option>
+          </select>
+        </label>
+        <label class="toggle-field">
+          <span>Salaried ho?</span>
+          <button type="button" id="salariedToggle" class="toggle on" aria-pressed="true"><span class="knob"></span><span class="toggle-text">Haan</span></button>
+        </label>
+      </div>
+      <p class="hint" id="stdHint">Standard deduction: new regime ₹75,000 · old regime ₹50,000 (salaried).</p>
+
+      <h2 class="mt">2 · Deductions <small>(sirf old regime mein kaam aate hain)</small></h2>
+      <div class="ded-grid">
+        <label class="field"><span>80C — PPF, ELSS, LIC <small>max ₹1.5L</small></span>
+          <input type="number" id="ded80c" inputmode="numeric" min="0" step="1000" value="150000"></label>
+        <label class="field"><span>NPS 80CCD(1B) <small>max ₹50k</small></span>
+          <input type="number" id="dedNps" inputmode="numeric" min="0" step="1000" value="0"></label>
+        <label class="field"><span>80D — health insurance</span>
+          <input type="number" id="ded80d" inputmode="numeric" min="0" step="1000" value="25000"></label>
+        <label class="field"><span>HRA exemption</span>
+          <input type="number" id="dedHra" inputmode="numeric" min="0" step="1000" value="0"></label>
+        <label class="field"><span>Home-loan interest <small>max ₹2L</small></span>
+          <input type="number" id="dedHome" inputmode="numeric" min="0" step="1000" value="0"></label>
+        <label class="field"><span>Other deductions</span>
+          <input type="number" id="dedOther" inputmode="numeric" min="0" step="1000" value="0"></label>
+      </div>
+      <p class="hint" id="dedTotal">Old-regime deductions total: ₹0</p>
+    </section>
+
+    <section class="panel results reveal" aria-label="Tax comparison">
+      <h2>3 · Nateeja</h2>
+      <div class="winner-banner" id="winnerBanner" role="status"></div>
+
+      <div class="regime-cards">
+        <article class="regime" id="cardNew">
+          <header><h3>New regime</h3><span class="win-tag" hidden>★ Behtar</span></header>
+          <p class="tax-big" id="taxNew">₹0</p>
+          <p class="tax-sub">saal ka tax (cess samet)</p>
+          <dl>
+            <div><dt>Taxable income</dt><dd id="taxableNew">—</dd></div>
+            <div><dt>Monthly TDS ≈</dt><dd id="tdsNew">—</dd></div>
+            <div><dt>Take-home / saal ≈</dt><dd id="takeNew">—</dd></div>
+            <div><dt>Effective rate</dt><dd id="rateNew">—</dd></div>
+          </dl>
+          <div class="bar-track"><div class="bar-fill new" id="barNew"></div></div>
+        </article>
+
+        <article class="regime" id="cardOld">
+          <header><h3>Old regime</h3><span class="win-tag" hidden>★ Behtar</span></header>
+          <p class="tax-big" id="taxOld">₹0</p>
+          <p class="tax-sub">saal ka tax (cess samet)</p>
+          <dl>
+            <div><dt>Taxable income</dt><dd id="taxableOld">—</dd></div>
+            <div><dt>Monthly TDS ≈</dt><dd id="tdsOld">—</dd></div>
+            <div><dt>Take-home / saal ≈</dt><dd id="takeOld">—</dd></div>
+            <div><dt>Effective rate</dt><dd id="rateOld">—</dd></div>
+          </dl>
+          <div class="bar-track"><div class="bar-fill old" id="barOld"></div></div>
+        </article>
+      </div>
+
+      <div class="insight" id="insightBox"></div>
+
+      <div class="actions">
+        <button type="button" class="btn primary" id="copyBtn">📋 Summary copy karo</button>
+        <button type="button" class="btn" id="saveBtn">💾 Scenario save karo</button>
+        <button type="button" class="btn ghost" id="resetBtn">Reset</button>
+      </div>
+      <p class="toast" id="toast" role="status" aria-live="polite"></p>
+    </section>
+  </div>
+
+  <section class="panel reveal" aria-label="Slab-wise breakdown">
+    <div class="panel-head">
+      <h2>Slab-by-slab breakdown</h2>
+      <div class="tabs" role="tablist" aria-label="Choose regime breakdown">
+        <button type="button" class="tab active" data-tab="new" role="tab" aria-selected="true">New regime</button>
+        <button type="button" class="tab" data-tab="old" role="tab" aria-selected="false">Old regime</button>
+      </div>
+    </div>
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th>Slab (taxable income)</th><th>Rate</th><th>Is slab mein</th><th>Tax</th></tr></thead>
+        <tbody id="slabBody"></tbody>
+        <tfoot id="slabFoot"></tfoot>
+      </table>
+    </div>
+    <p class="hint" id="rebateNote"></p>
+  </section>
+
+  <section class="panel reveal" aria-label="Saved scenarios">
+    <h2>Saved scenarios</h2>
+    <div id="savedList" class="saved-list"></div>
+    <p class="empty" id="savedEmpty">Abhi kuch save nahi hai. Upar apna hisaab banao aur “Scenario save karo” dabao — jaise “Offer A vs Offer B” compare karne ke liye. Sirf is browser mein rehta hai.</p>
+  </section>
+
+  <section class="panel reveal" aria-label="Slab reference and FAQ">
+    <h2>Reference — FY 2025–26 slabs</h2>
+    <div class="ref-grid">
+      <div>
+        <h3>New regime</h3>
+        <ul class="ref">
+          <li>₹0 – ₹4L · <b>0%</b></li><li>₹4L – ₹8L · <b>5%</b></li>
+          <li>₹8L – ₹12L · <b>10%</b></li><li>₹12L – ₹16L · <b>15%</b></li>
+          <li>₹16L – ₹20L · <b>20%</b></li><li>₹20L – ₹24L · <b>25%</b></li>
+          <li>₹24L se upar · <b>30%</b></li>
+        </ul>
+        <p class="hint">87A rebate: taxable ₹12L tak tax ₹60,000 tak maaf (salaried ke liye ₹12.75L gross tak, standard deduction ke baad). Uske thoda upar marginal relief bhi lagta hai.</p>
+      </div>
+      <div>
+        <h3>Old regime</h3>
+        <ul class="ref">
+          <li>₹0 – ₹2.5L · <b>0%</b> <small>(senior ₹3L, super-senior ₹5L)</small></li>
+          <li>₹2.5L – ₹5L · <b>5%</b></li>
+          <li>₹5L – ₹10L · <b>20%</b></li>
+          <li>₹10L se upar · <b>30%</b></li>
+        </ul>
+        <p class="hint">87A rebate: taxable ₹5L tak tax ₹12,500 tak maaf. 80C, HRA, 80D jaise deductions yahi regime mein milte hain.</p>
+      </div>
+    </div>
+    <details><summary>Kaunsa regime choose karun?</summary>
+      <p>Simple rule: agar tumhare total old-regime deductions (80C + HRA + 80D + home loan waghera) break-even number se zyada hain jo TaxWise upar dikhata hai, old regime jeetega — warna new. Salaried log har saal employer ko regime bata sakte hain; business income walon ke liye switching par pabandi hai.</p></details>
+    <details><summary>Ye hisaab kitna pakka hai?</summary>
+      <p>Ye ek estimate hai: slabs, standard deduction, 87A rebate/marginal relief, surcharge (₹50L+ par) aur 4% health &amp; education cess shaamil hain. Capital gains, special-rate income, PF/PT aur employer ke exact TDS hisaab isme nahi hain. Filing se pehle CA ya official portal se confirm kar lena — ye financial advice nahi hai.</p></details>
+  </section>
+</main>
+
+<footer>
+  <p><b>TaxWise</b> · Old vs new regime, seedha hisaab · Estimate only, financial advice nahi · Data sirf tumhare browser mein (localStorage)</p>
+</footer>
+<script src="script.js"></script>
+</body>
+</html>
